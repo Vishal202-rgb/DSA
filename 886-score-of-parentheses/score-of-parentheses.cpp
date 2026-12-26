@@ -1,19 +1,18 @@
 class Solution {
 public:
     int scoreOfParentheses(string s) {
-        stack<int> st;
-        st.push(0);
+        stack<int>st;
+        st.push(0); 
 
-        for (char ch : s) {
-            if (ch == '(') {
+        for(char &ch:s){
+            if(ch=='('){
                 st.push(0);
-            } 
-            else {
-                int x = st.top();
+            }else{
+                int x=st.top();
                 st.pop();
-                int score = (x == 0) ? 1 : 2 * x;
+                int score=(x==0)?1:2*x;
 
-                st.top() += score;
+                st.top()+=score;
             }
         }
         return st.top();
